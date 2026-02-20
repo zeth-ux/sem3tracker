@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Study Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --ink: #1a1410;
+  --card: #fffdf7;
+  --border: #d4c9b0;
+  --accent: #c84b2f;
+  --accent2: #2f6bc8;
+  --accent3: #2a9d5c;
+  --warn: #e8a020;
+  --muted: #8a7d6a;
+  --done-bg: #e8f5ed;
+  --week-w: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', sans-serif;
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+}
+
+/* noise texture overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+
+.wrap { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+
+header { margin-bottom: 2.5rem; border-bottom: 3px solid var(--ink); padding-bottom: 1rem; }
+header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: 2px;
+  line-height: 1;
+  color: var(--ink);
+}
+header h1 span { color: var(--accent); }
+.subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  letter-spacing: 1px;
+}
+
+/* progress bar */
+.prog-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.prog-label { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.prog-bar { flex: 1; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--accent3); border-radius: 99px; transition: width 0.5s ease; }
+.prog-num { font-family: 'DM Mono', monospace; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+
+/* legend */
+.legend {
+  display: flex; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+  font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted);
+}
+.leg { display: flex; align-items: center; gap: 0.4rem; }
+.leg-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+/* week rows */
+.week {
+  display: grid;
+  grid-template-columns: var(--week-w) 1fr;
+  gap: 0;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+.week-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: var(--border);
+  line-height: 1;
+  padding-top: 0.7rem;
+  transition: color 0.2s;
+}
+.week:hover .week-num { color: var(--muted); }
+
+.week-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.week-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--border);
+  transition: background 0.2s;
+}
+.week:hover .week-card { border-color: var(--ink); transform: translateX(2px); }
+
+/* status variants */
+.week.done .week-card::before { background: var(--accent3); }
+.week.done .week-card { background: var(--done-bg); border-color: #b5dfc5; }
+.week.done .week-num { color: var(--accent3); }
+.week.current .week-card::before { background: var(--accent); }
+.week.current .week-card { border-color: var(--accent); box-shadow: 0 2px 12px rgba(200,75,47,0.12); }
+.week.current .week-num { color: var(--accent); }
+.week.exam .week-card::before { background: var(--warn); }
+.week.exam .week-card { border-color: var(--warn); background: #fffbf0; }
+.week.exam .week-num { color: var(--warn); }
+.week.holiday .week-card { background: #f5f5f5; border-style: dashed; opacity: 0.6; }
+
+.week-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+.week-topic {
+  font-weight: 700;
+  font-size: 0.92rem;
+  flex: 1;
+}
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.tag-hard { color: var(--accent); border-color: var(--accent); background: rgba(200,75,47,0.07); }
+.tag-med { color: var(--accent2); border-color: var(--accent2); background: rgba(47,107,200,0.07); }
+.tag-easy { color: var(--accent3); border-color: var(--accent3); background: rgba(42,157,92,0.07); }
+.tag-exam { color: var(--warn); border-color: var(--warn); background: rgba(232,160,32,0.1); }
+
+.week-plan {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.6;
+  border-top: 1px solid var(--border);
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  display: none;
+}
+.week-plan.open { display: block; }
+.week-plan ul { padding-left: 1.1rem; }
+.week-plan li { margin-bottom: 0.2rem; }
+.week-plan strong { color: var(--ink); }
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.check-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.check-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+.week.done .check-btn { border-color: var(--accent3); color: var(--accent3); background: var(--done-bg); }
+
+.tip-box {
+  background: #fff8f0;
+  border: 1.5px solid #f0d0a0;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-top: 2rem;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+.tip-box h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+.expand-hint {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--border);
+  margin-left: auto;
+  transition: color 0.2s;
+}
+.week:hover .expand-hint { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>자료구조 <span>&</span> 알고리즘</h1>
+  <div class="subtitle">// 15-WEEK REALISTIC STUDY ROADMAP · Click any week to expand</div>
+</header>
+
+<div class="prog-wrap">
+  <div class="prog-label">PROGRESS</div>
+  <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  <div class="prog-num" id="progNum">0 / 14 weeks</div>
+</div>
+
+<div class="legend">
+  <div class="leg"><div class="leg-dot" style="background:var(--accent3)"></div> Completed</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--accent)"></div> Current</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--warn)"></div> Exam week</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--border); border:1px dashed var(--muted)"></div> Holiday</div>
+</div>
+
+<div id="weeks"></div>
+
+<div class="tip-box">
+  <h3>⚡ Survival Tips</h3>
+  <strong>Before semester:</strong> Review Python basics — loops, functions, classes (OOP). Try solving 2–3 easy problems on <a href="https://leetcode.com" target="_blank">LeetCode</a> or <a href="https://www.acmicpc.net" target="_blank">백준</a> just to get comfortable.<br><br>
+  <strong>During semester:</strong> Don't just read — <em>code every data structure by hand</em> at least once. If you can implement a linked list or a binary tree from scratch, you truly understand it.<br><br>
+  <strong>For the midterm:</strong> Focus on recursion, arrays, lists, stacks, queues — everything up to Week 7.<br><br>
+  <strong>For the final:</strong> Heap, dynamic programming, and graphs are the hardest. Start graphs early — don't leave it for the last week.<br><br>
+  <strong>Best free resource:</strong> <a href="https://visualgo.net" target="_blank">visualgo.net</a> — animates every data structure visually. Perfect for visual learners.
+</div>
+
+</div>
+
+<script>
+const weeks = [
+  {
+    num: 1, topic: "Introduction", status: "normal", difficulty: "easy",
+    plan: [
+      "What is a data structure? Why does it matter for AI?",
+      "Time complexity basics — O(n), O(log n), O(1)",
+      "<strong>Do:</strong> Watch a 10-min YouTube intro on Big O notation",
+      "<strong>Practice:</strong> Write a simple Python loop and analyze its complexity"
+    ]
+  },
+  {
+    num: 2, topic: "Python Programming", status: "normal", difficulty: "easy",
+    plan: [
+      "Python review: lists, dicts, sets, functions, classes",
+      "This week is a gift — use it to get solid on OOP basics",
+      "<strong>Do:</strong> Write a simple class in Python (e.g. a Student class with name, grade)",
+      "<strong>Practice:</strong> LeetCode Easy #1 Two Sum — just try it"
+    ]
+  },
+  {
+    num: 3, topic: "OOP & Analysis", status: "normal", difficulty: "med",
+    plan: [
+      "Object-Oriented Programming: inheritance, encapsulation",
+      "Algorithm analysis: best/worst/average case",
+      "<strong>Do:</strong> Build a class hierarchy (Animal → Dog, Cat)",
+      "<strong>Practice:</strong> Analyze the time complexity of 3 of your own Python functions"
+    ]
+  },
+  {
+    num: 4, topic: "Recursion, Arrays, Lists", status: "normal", difficulty: "hard",
+    plan: [
+      "⚠️ Recursion trips up most students — spend extra time here",
+      "Understand the call stack: draw it on paper for every recursive function",
+      "<strong>Do:</strong> Implement factorial and fibonacci recursively AND iteratively",
+      "<strong>Practice:</strong> LeetCode #206 Reverse Linked List (easy version with array first)",
+      "<strong>Tip:</strong> If recursion confuses you, think of it as a function calling a smaller version of itself"
+    ]
+  },
+  {
+    num: 5, topic: "Stack & Queue", status: "normal", difficulty: "med",
+    plan: [
+      "Stack = last in, first out (LIFO). Like a stack of plates",
+      "Queue = first in, first out (FIFO). Like a line at a cafe",
+      "<strong>Do:</strong> Implement both from scratch using a Python list",
+      "<strong>Practice:</strong> LeetCode #20 Valid Parentheses — classic stack problem",
+      "<strong>Real world:</strong> Stacks are used in your browser's back button!"
+    ]
+  },
+  {
+    num: 6, topic: "Linked List & Double List", status: "normal", difficulty: "hard",
+    plan: [
+      "⚠️ This is a common exam topic — understand pointers/references well",
+      "Singly linked list → Doubly linked list (nodes point both ways)",
+      "<strong>Do:</strong> Implement a linked list class with insert, delete, search",
+      "<strong>Practice:</strong> LeetCode #141 Linked List Cycle",
+      "<strong>Tip:</strong> Draw the nodes and arrows on paper before coding"
+    ]
+  },
+  {
+    num: 7, topic: "Tree", status: "normal", difficulty: "hard",
+    plan: [
+      "Binary trees, binary search trees (BST)",
+      "Tree traversal: in-order, pre-order, post-order",
+      "<strong>Do:</strong> Draw a BST by hand, then insert 5 numbers",
+      "<strong>Practice:</strong> LeetCode #104 Maximum Depth of Binary Tree",
+      "<strong>This feeds into:</strong> Heaps (Week 9), and AI decision trees in Year 3"
+    ]
+  },
+  {
+    num: 8, topic: "MIDTERM EXAM", status: "exam", difficulty: "exam",
+    plan: [
+      "Covers Weeks 1–7: recursion, arrays, stack, queue, linked list, tree",
+      "<strong>Review strategy:</strong> Implement each structure once from scratch the week before",
+      "<strong>Focus areas:</strong> Recursion logic, linked list pointer manipulation, BST operations",
+      "<strong>Don't:</strong> Try to memorize code — understand the logic instead"
+    ]
+  },
+  {
+    num: 9, topic: "Priority Queue", status: "normal", difficulty: "med",
+    plan: [
+      "A queue where elements have priority (higher priority = served first)",
+      "Usually implemented with a heap underneath",
+      "<strong>Do:</strong> Use Python's heapq module — it's built in!",
+      "<strong>Practice:</strong> LeetCode #215 Kth Largest Element",
+      "<strong>Real world:</strong> Used in AI pathfinding algorithms (A*)"
+    ]
+  },
+  {
+    num: 10, topic: "Heap & Map (Holiday Week)", status: "holiday", difficulty: "med",
+    plan: [
+      "어린이날 holiday — lighter week",
+      "Still worth reviewing: a heap is a complete binary tree with ordering rules",
+      "<strong>Do:</strong> Watch a visual explanation of heaps on YouTube",
+      "<strong>Optional:</strong> Try implementing a min-heap from scratch"
+    ]
+  },
+  {
+    num: 11, topic: "Heap & Map (cont.)", status: "normal", difficulty: "med",
+    plan: [
+      "Hash maps / dictionaries: how they work under the hood",
+      "Hash functions, collision handling",
+      "<strong>Do:</strong> Implement a simple hash map in Python",
+      "<strong>Practice:</strong> LeetCode #1 Two Sum using a hash map — now understand WHY it's O(1)",
+      "<strong>Tip:</strong> Python dicts are hash maps — you already use these!"
+    ]
+  },
+  {
+    num: 12, topic: "Heap & Map (advanced)", status: "normal", difficulty: "med",
+    plan: [
+      "Heap sort algorithm",
+      "Map use cases: frequency counting, caching, lookups",
+      "<strong>Do:</strong> Solve 3 LeetCode problems using only hash maps",
+      "<strong>Practice:</strong> LeetCode #347 Top K Frequent Elements"
+    ]
+  },
+  {
+    num: 13, topic: "Dynamic Programming", status: "normal", difficulty: "hard",
+    plan: [
+      "⚠️ This is the hardest topic — start early, don't cram",
+      "DP = breaking a big problem into smaller overlapping sub-problems",
+      "<strong>Key insight:</strong> Fibonacci with memoization is the simplest DP example",
+      "<strong>Do:</strong> Solve fibonacci 3 ways: recursive, memoized, bottom-up",
+      "<strong>Practice:</strong> LeetCode #70 Climbing Stairs — the 'hello world' of DP",
+      "<strong>This appears in:</strong> AI optimization, reinforcement learning (Year 3)"
+    ]
+  },
+  {
+    num: 14, topic: "Graphs", status: "normal", difficulty: "hard",
+    plan: [
+      "⚠️ Don't leave this for the last minute — it's deep",
+      "Graphs = nodes + edges. BFS (breadth-first) and DFS (depth-first) traversal",
+      "<strong>Do:</strong> Implement BFS and DFS on a simple graph",
+      "<strong>Practice:</strong> LeetCode #200 Number of Islands — classic BFS/DFS",
+      "<strong>Real world:</strong> Google Maps, social networks, AI knowledge graphs all use this"
+    ]
+  },
+  {
+    num: 15, topic: "Paths (Shortest Path Algorithms)", status: "normal", difficulty: "hard",
+    plan: [
+      "Dijkstra's algorithm — finds shortest path in a weighted graph",
+      "This is used in GPS, game AI, network routing",
+      "<strong>Do:</strong> Trace Dijkstra's algorithm by hand on a small graph",
+      "<strong>Practice:</strong> LeetCode #743 Network Delay Time",
+      "<strong>Final exam prep:</strong> Review DP + graphs heavily — these are the last and hardest topics"
+    ]
+  }
+];
+
+const diffLabel = { easy: ['MANAGEABLE','tag-easy'], med: ['MODERATE','tag-med'], hard: ['CHALLENGING','tag-hard'], exam: ['EXAM','tag-exam'] };
+const container = document.getElementById('weeks');
+let doneCount = 0;
+
+function updateProgress() {
+  doneCount = document.querySelectorAll('.week.done').length;
+  const total = weeks.filter(w => w.status !== 'holiday' && w.status !== 'exam').length;
+  const pct = Math.round((doneCount / total) * 100);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progNum').textContent = doneCount + ' / ' + total + ' weeks';
+}
+
+weeks.forEach((w, i) => {
+  const div = document.createElement('div');
+  div.className = 'week ' + (w.status === 'exam' ? 'exam' : w.status === 'holiday' ? 'holiday' : '');
+  div.dataset.index = i;
+
+  const [dlabel, dclass] = diffLabel[w.difficulty];
+  const planHtml = w.plan.map(p => `<li>${p}</li>`).join('');
+
+  div.innerHTML = `
+    <div class="week-num">W${w.num}</div>
+    <div class="week-card">
+      <div class="week-header">
+        <div class="week-topic">${w.topic}</div>
+        <span class="tag ${dclass}">${dlabel}</span>
+        <span class="expand-hint">▸ expand</span>
+      </div>
+      <div class="week-plan" id="plan-${i}">
+        <ul>${planHtml}</ul>
+        ${w.status !== 'exam' && w.status !== 'holiday' ? `
+        <div class="checkbox-row">
+          <button class="check-btn" onclick="toggleDone(event, ${i})">✓ Mark as done</button>
+        </div>` : ''}
+      </div>
+    </div>
+  `;
+
+  div.addEventListener('click', (e) => {
+    if (e.target.classList.contains('check-btn')) return;
+    const plan = document.getElementById('plan-' + i);
+    plan.classList.toggle('open');
+    div.querySelector('.expand-hint').textContent = plan.classList.contains('open') ? '▾ collapse' : '▸ expand';
+  });
+
+  container.appendChild(div);
+});
+
+function toggleDone(e, i) {
+  e.stopPropagation();
+  const weekEl = document.querySelector(`.week[data-index="${i}"]`);
+  weekEl.classList.toggle('done');
+  const btn = weekEl.querySelector('.check-btn');
+  btn.textContent = weekEl.classList.contains('done') ? '✓ Completed!' : '✓ Mark as done';
+  updateProgress();
+}
+
+updateProgress();
+</script>
+</body>
+</html>
